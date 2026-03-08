@@ -1,0 +1,13 @@
+/* Global app styles */
+* {
+  box-sizing: border-box;
+}
+
+/* Dashboard needs dark background; other pages use light (set in their own CSS) */
+.site-main:has(.dashboard-page) {
+  background: #0f172a;
+}
+
+.site-main:has(.dashboard-page) .dashboard-page {
+  background: #0f172a;
+}

@@ -1,0 +1,465 @@
+/* Dashboard - Live Intersection Monitoring layout */
+.dashboard-page {
+  min-height: 100%;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.dashboard-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2rem;
+}
+
+.dashboard-page .card {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.dashboard-page .hint {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.dashboard-upload {
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-upload h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+.dashboard-upload .upload-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.dashboard-upload .file-drop {
+  position: relative;
+  flex: 1 1 240px;
+  min-height: 88px;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(148, 163, 184, 0.5);
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.dashboard-upload .file-drop:hover {
+  border-color: #38bdf8;
+}
+
+.dashboard-upload .file-drop input[type='file'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dashboard-upload .file-drop span {
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.dashboard-upload .file-size {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.dashboard-upload button {
+  border-radius: 8px;
+  padding: 0.65rem 1.25rem;
+  border: none;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.dashboard-upload button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.dashboard-upload button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.dashboard-upload .error {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+  font-size: 0.85rem;
+}
+
+/* Live row: feed + metrics */
+.dashboard-live-row {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.dashboard-feed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.dashboard-feed h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.dashboard-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fca5a5;
+}
+
+.dashboard-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: dashboard-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes dashboard-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.dashboard-feed-location {
+  margin: 0 0 0.15rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.dashboard-feed-time {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.dashboard-feed-view {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0f172a;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-feed-view img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 400px;
+}
+
+.dashboard-feed-placeholder {
+  padding: 2rem;
+  text-align: center;
+  color: #64748b;
+}
+
+.dashboard-feed-n-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  opacity: 0.8;
+}
+
+.dashboard-feed-placeholder p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
+
+.dashboard-metrics-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dashboard-metric {
+  position: relative;
+}
+
+.dashboard-metric-icon {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+.dashboard-metric-icon-emergency {
+  font-size: 1.1rem;
+}
+
+.dashboard-metric-icon-lstm {
+  color: #a78bfa;
+}
+
+.dashboard-metric-value {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 0.2rem;
+}
+
+.dashboard-metric-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.dashboard-metric-status.normal {
+  color: #4ade80;
+}
+
+.dashboard-metric-status.alert {
+  color: #f87171;
+}
+
+.dashboard-metric-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.dashboard-metric-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.dashboard-metric-sub {
+  display: block;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 0.15rem;
+}
+
+/* Traffic Density */
+.dashboard-density {
+  margin-bottom: 1.25rem;
+}
+
+.dashboard-density h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dashboard-density-bar-wrap {
+  height: 12px;
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-density-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f97316 0%, #fb923c 100%);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.dashboard-density-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #94a3b8;
+  margin-bottom: 0.35rem;
+}
+
+.dashboard-density-current {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.dashboard-density-current strong {
+  color: #f97316;
+}
+
+/* KPIs */
+.dashboard-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.dashboard-kpi .dashboard-kpi-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.dashboard-kpi-blue {
+  color: #38bdf8;
+}
+
+.dashboard-kpi-green {
+  color: #4ade80;
+}
+
+.dashboard-kpi-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.dashboard-kpi-trend {
+  font-size: 0.75rem;
+  color: #4ade80;
+  margin-top: 0.2rem;
+}
+
+.dashboard-kpi-sub {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 0.2rem;
+}
+
+.dashboard-kpi-purple {
+  color: #a78bfa;
+}
+
+.dashboard-kpi-green-sub {
+  color: #86efac;
+}
+
+/* AI Explanation */
+.dashboard-explanation h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dashboard-explanation-icon {
+  font-size: 1.1rem;
+}
+
+.dashboard-explanation-text {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.dashboard-explanation-text:last-child {
+  margin-bottom: 0;
+}
+
+/* Session summary (after stream ends) */
+.dashboard-summary h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.dashboard-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.dashboard-page .summary-item {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.dashboard-page .summary-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+
+.dashboard-page .summary-value {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dashboard-page .badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(248, 250, 252, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  width: fit-content;
+}
+
+@media (max-width: 900px) {
+  .dashboard-live-row {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-upload .upload-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboard-upload button {
+    width: 100%;
+  }
+
+  .dashboard-kpis {
+    grid-template-columns: 1fr;
+  }
+}
