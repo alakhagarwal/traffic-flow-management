@@ -1,13 +1,27 @@
-/* Global app styles */
-* {
-  box-sizing: border-box;
-}
-
-/* Dashboard needs dark background; other pages use light (set in their own CSS) */
+/* Keep :has rule to ensure dashboard stays dark themed within global gradients */
 .site-main:has(.dashboard-page) {
-  background: #0f172a;
+  background: #020617;
 }
 
 .site-main:has(.dashboard-page) .dashboard-page {
-  background: #0f172a;
+  background: #020617;
+}
+
+/* Page shells share a subtle entrance animation */
+.home-page,
+.about-page,
+.benefits-page,
+.dashboard-page {
+  animation: page-fade-in 420ms ease-out;
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
